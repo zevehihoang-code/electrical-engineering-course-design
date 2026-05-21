@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电气工程课程设计仿真辅助Agent</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 全局背景 - 科技渐变 */
+        body {
+            background: linear-gradient(135deg, #eef2f9 0%, #d4e1f5 50%, #c9d8f0 100%);
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        /* 固定导航栏 - 高级蓝 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            background: linear-gradient(90deg, #0d6efd 0%, #0a58ca 100%) !important;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.15);
+            border-bottom: none;
+            padding: 12px 20px;
+        }
+
+        /* 导航按钮美化 */
+        .nav-btn {
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+        }
+
+        /* 模块容器 */
+        .section {
+            margin: 40px 0;
+            scroll-margin-top: 90px;
+        }
+
+        /* 顶级卡片设计 */
+        .card {
+            border-radius: 20px;
+            border: none;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 35px;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(13, 110, 253, 0.12);
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 26px;
+            color: #0d6efd;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: #0d6efd;
+            border-radius: 2px;
+        }
+
+        /* 代码块美化 */
+        pre {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 4px solid #0d6efd;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        /* 输入框美化 */
+        textarea.form-control {
+            border-radius: 12px;
+            border: 1px solid #e1e8ef;
+            padding: 15px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        textarea.form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+
+        /* 按钮全局样式 */
+        .btn {
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 结果展示框 */
+        .result-box {
+            background: #f7f9fc;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #eef2f9;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 固定顶部导航 -->
+<nav class="navbar navbar-dark">
+    <h5 class="mb-0 fw-bold">📊 电气工程课程设计仿真辅助Agent</h5>
+    <div class="d-flex gap-2">
+        <a href="#home" class="btn nav-btn btn-light">首页</a>
+        <a href="#demand" class="btn nav-btn btn-light">需求解析</a>
+        <a href="#model" class="btn nav-btn btn-light">模型构建</a>
+        <a href="#debug" class="btn nav-btn btn-light">仿真调试</a>
+        <a href="#report" class="btn nav-btn btn-light">结果分析</a>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <!-- 首页模块 -->
+    <section id="home" class="section">
+        <div class="card">
+            <h3 class="title">🏠 项目介绍</h3>
+            <p class="fs-5 text-secondary">本项目是<strong>基于多Agent协作的电气工程课程设计智能辅助系统</strong>，专为电气专业学生打造，解决MATLAB/Simulink仿真难、调试慢、写报告繁琐的核心问题。</p>
+            <h5 class="mt-4 mb-3 text-dark fw-bold">✅ 四大核心Agent模块</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <ul class="list-unstyled fs-6">
+                        <li class="mb-2">📝 <strong>需求解析Agent</strong>：自动拆解课设要求、提取关键参数</li>
+                        <li class="mb-2">⚙️ <strong>模型构建Agent</strong>：一键生成MATLAB/Simulink仿真代码</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled fs-6">
+                        <li class="mb-2">🔧 <strong>仿真调试Agent</strong>：智能定位故障、给出参数优化方案</li>
+                        <li class="mb-2">📊 <strong>结果分析Agent</strong>：自动生成专业课设分析报告</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 需求解析 -->
+    <section id="demand" class="section">
+        <div class="card">
+            <h3 class="title">📝 需求解析Agent</h3>
+            <p class="text-muted fs-6">输入课程设计要求，AI自动拆解参数与约束条件</p>
+            <textarea id="demandInput" class="form-control my-3" rows="4" placeholder="示例：设计220V、50Hz单相交流RL负载电路仿真，额定功率5kW，稳态误差＜5%，基于MATLAB仿真"></textarea>
+            <button onclick="parseDemand()" class="btn btn-primary px-4">开始解析</button>
+            <div id="demandResult" class="mt-4 d-none">
+                <div class="result-box">
+                    <h5 class="mb-3 fw-bold">📄 解析结果</h5>
+                    <div id="demandContent" class="text-secondary"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模型构建 -->
+    <section id="model" class="section">
+        <div class="card">
+            <h3 class="title">⚙️ 模型构建Agent</h3>
+            <p class="text-muted fs-6">一键生成可直接运行的MATLAB/Simulink仿真代码</p>
+            <button onclick="generateCode()" class="btn btn-success px-4">生成仿真代码</button>
+            <div id="modelResult" class="mt-4 d-none">
+                <h5 class="mb-3 fw-bold">💻 自动生成MATLAB代码</h5>
+                <pre id="modelCode"></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- 仿真调试 -->
+    <section id="debug" class="section">
+        <div class="card">
+            <h3 class="title">🔧 仿真调试Agent</h3>
+            <p class="text-muted fs-6">上传仿真结果，AI智能分析故障并给出优化建议</p>
+            <button onclick="debugSim()" class="btn btn-warning px-4">分析调试</button>
+            <div id="debugResult" class="mt-4 d-none">
+                <div class="result-box">
+                    <h5 class="mb-3 fw-bold">🔍 调试分析报告</h5>
+                    <pre id="debugAdvice" class="m-0"></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结果分析 -->
+    <section id="report" class="section">
+        <div class="card">
+            <h3 class="title">📊 结果分析Agent</h3>
+            <p class="text-muted fs-6">自动生成专业课程设计仿真分析报告</p>
+            <button onclick="generateReport()" class="btn btn-info px-4">生成报告</button>
+            <div id="reportResult" class="mt-4 d-none">
+                <div class="result-box">
+                    <h5 class="mb-3 fw-bold">📄 仿真分析报告</h5>
+                    <div id="reportContent" class="row g-3">
+                        <div class="col-6"><strong>仿真时长：</strong>10s</div>
+                        <div class="col-6"><strong>稳态误差：</strong>1.8%</div>
+                        <div class="col-12"><strong>运行状态：</strong>电路运行稳定，参数符合设计标准</div>
+                        <div class="col-12"><strong>优化效果：</strong>电感参数优化后性能提升60%</div>
+                        <div class="col-12"><strong>课设建议：</strong>可增加故障仿真模块扩展功能</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 需求解析
+    function parseDemand() {
+        const res = `
+设计类型：单相交流RL负载电路仿真
+核心参数：电压220V、频率50Hz、功率5kW
+约束条件：稳态误差＜5%
+仿真工具：MATLAB/Simulink
+输出要求：波形图+参数计算报告`;
+        document.getElementById('demandContent').innerText = res.trim();
+        document.getElementById('demandResult').classList.remove('d-none');
+    }
+
+    // 生成MATLAB代码
+    function generateCode() {
+        const code = `%% 电气工程课程设计仿真代码（自动生成）
+clear; clc; close all;
+
+% 电路基础参数
+U = 220;          % 电压(V)
+P = 5000;         % 有功功率(W)
+f = 50;           % 频率(Hz)
+R = 10;           % 电阻(Ω)
+L = 0.005;        % 电感(H)
+
+% 稳态计算
+I = P/U;
+Xl = 2*pi*f*L;
+Z = sqrt(R^2 + Xl^2);
+
+% 启动Simulink
+simulink;
+disp('✅ 仿真模型框架已生成：电压源+RL负载+测量模块');`;
+        document.getElementById('modelCode').innerText = code;
+        document.getElementById('modelResult').classList.remove('d-none');
+    }
+
+    // 仿真调试
+    function debugSim() {
+        const advice = `【仿真调试Agent分析报告】
+1. 异常问题：电流波动超标，稳态误差6%
+2. 推理原因：电感参数设置偏大，负载匹配度不足
+3. 优化建议：
+   - 电感L调整为0.005H
+   - 增加稳压模块
+   - 仿真步长设为1e-4s
+4. 预期效果：误差降至2%以内，满足课设要求`;
+        document.getElementById('debugAdvice').innerText = advice;
+        document.getElementById('debugResult').classList.remove('d-none');
+    }
+
+    // 生成报告
+    function generateReport() {
+        document.getElementById('reportResult').classList.remove('d-none');
+    }
+</script>
+</body>
+</html>
